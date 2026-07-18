@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Aura | من غير فلسفة</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Noto+Sans+Sinhala:wght@100..900&family=Varela+Round&family=Zain:ital,wght@0,200;0,300;0,400;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet">
+    
+    <script async src="https://tally.so/widgets/embed.js"></script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Zain', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa', 100: '#ccfbf1', 500: '#14b8a6', 600: '#0d9488', 900: '#134e4a',
+                        },
+                        executive: {
+                            500: '#3b82f6', 800: '#1e293b', 900: '#0f172a',
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'float-fast': 'float 5s ease-in-out infinite reverse',
+                        'spin-aura': 'spin 20s linear infinite',
+                        'pulse-core': 'pulseCore 2.5s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotate(2deg)' },
+                        },
+                        spin: {
+                            '100%': { transform: 'rotate(360deg)' }
+                        },
+                        pulseCore: {
+                            '0%, 100%': { transform: 'scale(1)', opacity: '1' },
+                            '50%': { transform: 'scale(0.85)', opacity: '0.7' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        
+        .theme-transition { transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        .timeline-line { transition: height 1.5s ease-out; }
+        .bento-card { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+        .bento-card:hover { transform: translateY(-5px); }
+
+        .origin-center-custom { transform-origin: 60px 60px; }
+    </style>
+</head>
+<body class="font-sans antialiased text-slate-800 bg-slate-50 theme-transition overflow-x-hidden" id="body-container">
+
+    <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        <div id="ambient-1" class="absolute top-[-10%] right-[-5%] w-[40vw] h-[40vw] rounded-full bg-brand-100/40 mix-blend-multiply blur-3xl animate-float-slow theme-transition"></div>
+        <div id="ambient-2" class="absolute bottom-[-10%] left-[-5%] w-[50vw] h-[50vw] rounded-full bg-teal-100/40 mix-blend-multiply blur-3xl animate-float-fast theme-transition"></div>
+    </div>
+
+    <header class="fixed w-full top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 theme-transition" id="global-header">
+        <div class="bg-brand-900 text-white text-xs font-bold text-center py-2 tracking-wide theme-transition" id="promo-banner">
+            ⭐ جودة حقيقية، بدون زحام: 3 طلاب فقط كحد أقصى في كل مجموعة.
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between relative z-10">
+            <div class="text-2xl font-black tracking-tight flex items-center gap-2 cursor-pointer group" id="logo-text">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" class="h-10 w-10 transform transition-transform duration-700 group-hover:scale-110">
+                    <circle cx="60" cy="60" r="14" fill="currentColor" class="text-slate-800 animate-pulse-core origin-center-custom theme-transition" id="logo-core" />
+                    <g fill="none" stroke-width="12" stroke-linecap="round" class="animate-spin-aura origin-center-custom">
+                        <path d="M 60 18 A 42 42 0 0 1 102 60" stroke="#14b8a6" />
+                        <path d="M 60 18 A 42 42 0 0 1 102 60" stroke="#3b82f6" transform="rotate(120 60 60)" />
+                        <path d="M 60 18 A 42 42 0 0 1 102 60" stroke="#f59e0b" transform="rotate(240 60 60)" />
+                    </g>
+                </svg>
+                <div class="flex items-baseline gap-1">
+                    <span class="text-slate-800 theme-transition" id="logo-word1">Aura</span>
+                    <span class="text-brand-500 theme-transition" id="logo-word2">English</span>
+                </div>
+            </div>
+            
+            <a href="#cta-section" class="bg-brand-900 hover:bg-slate-800 text-white px-5 py-2 rounded-full text-sm font-bold transition-all transform hover:scale-105 shadow-md theme-transition" id="header-cta">
+                سجل الآن لمعرفة العروض
+            </a>
+        </div>
+    </header>
+
+    <section class="pt-40 pb-12 px-4 text-center max-w-5xl mx-auto relative z-10 reveal">
+        <span class="bg-slate-200/50 backdrop-blur-sm text-slate-600 font-bold px-4 py-1.5 rounded-full text-sm mb-6 inline-block border border-slate-300 theme-transition" id="hero-badge">
+            نهج مختلف لتعلم اللغة
+        </span>
+        <h1 class="text-4xl md:text-6xl font-black mb-6 leading-tight theme-transition text-slate-900" id="hero-title">
+            البساطة والاستمرارية <br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-l from-brand-500 to-brand-900 theme-transition" id="hero-gradient">هم سر الخلطة.</span>
+        </h1>
+        <p class="text-lg md:text-xl text-slate-600 mb-12 max-w-3xl mx-auto theme-transition font-medium leading-relaxed" id="hero-subtitle">
+            ابنِ لغتك من غير فلسفة كتير. انت واتنين زمايلك والمعلم. هنا مش بنؤمن بالضغط ولا بالواجبات المرهقة، هنا ببساطة تفهم وبسلاسة تتمرن.
+        </p>
+
+        <div class="inline-flex bg-slate-200/80 backdrop-blur-md p-1.5 rounded-full shadow-inner relative theme-transition mb-12 border border-slate-300" id="toggle-container">
+            <button onclick="switchView('kids')" id="btn-kids" class="relative z-10 w-40 md:w-48 py-3.5 rounded-full text-sm md:text-base font-bold transition-all duration-300 text-white bg-brand-500 shadow-md">
+                🧒 مسار الأطفال
+            </button>
+            <button onclick="switchView('adults')" id="btn-adults" class="relative z-10 w-40 md:w-48 py-3.5 rounded-full text-sm md:text-base font-bold transition-all duration-300 text-slate-500 hover:text-slate-800">
+                💼 مسار الكبار
+            </button>
+        </div>
+    </section>
+
+    <main id="view-kids" class="block relative z-10">
+        <section class="py-12 px-4 max-w-6xl mx-auto reveal"><div class="text-center mb-10"><h2 class="text-3xl font-extrabold text-slate-800">تأسيس بدون ضغط، بنتيجة حقيقية</h2></div><div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[220px]"><div class="bento-card col-span-1 md:col-span-2 bg-gradient-to-br from-amber-100 to-orange-50 rounded-3xl p-8 border border-amber-200 flex flex-col justify-center relative overflow-hidden"><div class="absolute -right-8 -bottom-8 text-9xl opacity-20">🎯</div><h3 class="text-2xl font-black text-slate-800 mb-3">البساطة أهم من التعقيد</h3><p class="text-slate-700 text-lg font-medium max-w-md leading-relaxed">هدفنا أن نجعل تعلم الإنجليزي سهل وممتع. لا واجبات ثقيلة، ولا إحساس بالضغط. طفلك يتعلم من خلال الألعاب، الأنشطة، والتفاعل الحقيقي.</p></div><div class="bento-card bg-brand-50 rounded-3xl p-6 border border-brand-100 flex flex-col justify-center items-center text-center"><div class="text-5xl mb-4">🤝</div><h3 class="text-xl font-bold text-slate-800 mb-2">تواصل إنساني</h3><p class="text-slate-600 text-sm font-medium">متابعة مستمرة مع ولي الأمر وتقييمات دورية. نحن شركاء في رحلة طفلك.</p></div><div class="bento-card bg-rose-50 rounded-3xl p-6 border border-rose-100 flex flex-col justify-center items-center text-center"><div class="text-5xl mb-4">🌱</div><h3 class="text-xl font-bold text-slate-800 mb-2">الثقة من الفهم</h3><p class="text-slate-600 text-sm font-medium">نبني ثقة الطفل بنفسه خطوة بخطوة. الطفل بيفهم مش بيحفظ.</p></div><div class="bento-card col-span-1 md:col-span-2 bg-white rounded-3xl p-8 border border-slate-200 flex flex-col justify-center relative overflow-hidden shadow-sm"><div class="absolute -left-4 top-10 text-8xl opacity-10">⏱️</div><h3 class="text-2xl font-black text-slate-800 mb-3">الاستمرارية = نتيجة</h3><p class="text-slate-600 text-lg font-medium max-w-md leading-relaxed">حصتين فقط في الأسبوع لضمان عدم إرهاق الطفل، مع التركيز الكامل في كل دقيقة من الـ 45-60 دقيقة. استمرارية مريحة تصنع طلاقة حقيقية بمرور الوقت.</p></div></div></section>
+        <section class="py-20 px-4 max-w-4xl mx-auto"><div class="text-center mb-16 reveal"><h2 class="text-3xl font-extrabold text-slate-800">خارطة الطريق الأكاديمية للأطفال</h2><p class="text-slate-500 mt-2 font-medium text-lg">من مرحلة التأسيس وحتى مستوى B2</p></div><div class="relative pl-8 md:pl-0 md:pr-12 space-y-16" id="kids-timeline"><div class="absolute top-0 right-[19px] md:right-0 w-1 h-full bg-slate-200 rounded-full"></div><div class="absolute top-0 right-[19px] md:right-0 w-1 bg-brand-500 rounded-full timeline-line h-0" id="kids-line-progress"></div><div class="relative reveal timeline-item"><div class="absolute -right-[31px] md:-right-[52px] top-4 bg-amber-400 w-6 h-6 rounded-full border-4 border-white shadow-md z-10 indicator"></div><div class="bg-white p-8 rounded-3xl shadow-sm border border-slate-100 bento-card mr-6 md:mr-0"><div class="flex flex-wrap gap-3 mb-4"><span class="bg-amber-100 text-amber-700 font-bold px-3 py-1 rounded-md text-sm">المرحلة الأولى: التأسيس</span><span class="bg-slate-100 text-slate-600 font-bold px-3 py-1 rounded-md text-sm">3 شهور مكثفة</span></div><h3 class="text-2xl font-black text-slate-800 mb-3">Jolly Phonics Foundation</h3><p class="text-slate-600 font-medium mb-6 text-lg">برنامج تأسيس قوي يجعل الطفل يبدأ صح. نحن لا نعلم الحروف، بل نعلم الـ 42 صوتاً.</p><ul class="space-y-3 text-slate-700 font-medium"><li class="flex items-start gap-2">✅ <span><strong>علاج نهائي لمشكلة التهجي:</strong> الطفل بيقرأ الكلمات لوحده من بدري بدون تخمين.</span></li><li class="flex items-start gap-2">✅ <span><strong>تقوية النطق:</strong> التركيز على الأصوات الصعبة ليكتسب لهجة صحيحة من البداية.</span></li><li class="flex items-start gap-2">✅ <span><strong>النظام:</strong> 24 حصة، حصتين أسبوعياً، مدة الحصة 45 دقيقة (تركيز عالي بدون ملل).</span></li></ul></div></div><div class="relative reveal timeline-item"><div class="absolute -right-[31px] md:-right-[52px] top-4 bg-brand-500 w-6 h-6 rounded-full border-4 border-white shadow-md z-10 indicator"></div><div class="bg-brand-50/50 p-8 rounded-3xl shadow-sm border border-brand-100 ring-1 ring-brand-500/20 bento-card mr-6 md:mr-0"><div class="flex flex-wrap gap-3 mb-4"><span class="bg-brand-100 text-brand-700 font-bold px-3 py-1 rounded-md text-sm">المرحلة الثانية: بناء اللغة</span><span class="bg-slate-100 text-slate-600 font-bold px-3 py-1 rounded-md text-sm">المنهج العالمي</span></div><h3 class="text-2xl font-black text-slate-800 mb-3">مسار Super Minds (General English)</h3><p class="text-slate-600 font-medium mb-6 text-lg">رحلة متكاملة من مستوى المبتدئين وحتى التحدث بطلاقة. التركيز الأكبر على النطق الصحيح والتفاعل، عشان ابنك يتكلم ويفهم بثقة مش بس يحفظ.</p><ul class="space-y-3 text-slate-700 font-medium mb-6"><li class="flex items-start gap-2">🎯 <span>حصتين في الأسبوع (60 دقيقة للحصة) - جروبات 3 طلاب فقط.</span></li><li class="flex items-start gap-2">🎲 <span>حصص تفاعلية بالكامل (ألعاب + Speaking) لضمان عدم وجود ملل نهائي.</span></li></ul><div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-center text-sm font-bold text-slate-600"><div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col"><span class="text-xs text-slate-400 mb-1">Levels 1 & 2</span><span class="text-brand-600">Starters (A1)</span></div><div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col"><span class="text-xs text-slate-400 mb-1">Levels 3 & 4</span><span class="text-brand-600">Elementary (A2)</span></div><div class="bg-white p-3 rounded-xl border border-slate-200 shadow-sm flex flex-col"><span class="text-xs text-slate-400 mb-1">Levels 5 & 6</span><span class="text-brand-600">Intermediate (B1)</span></div><div class="bg-brand-500 text-white p-3 rounded-xl border border-brand-600 shadow-sm flex flex-col"><span class="text-brand-100 mb-1">Levels 7 & 8</span><span>Upper-Int (B2)</span></div></div></div></div></div></section>
+    </main>
+
+    <main id="view-adults" class="hidden relative z-10">
+        <section class="py-12 px-4 max-w-6xl mx-auto reveal"><div class="text-center mb-10"><h2 class="text-3xl font-extrabold text-white">مصمم لكسر حاجز الخوف من التحدث</h2></div><div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[220px]"><div class="bento-card col-span-1 md:col-span-2 bg-gradient-to-br from-executive-800 to-slate-900 rounded-3xl p-8 border border-slate-700 flex flex-col justify-center relative overflow-hidden shadow-xl"><div class="absolute -left-10 -bottom-10 text-9xl opacity-10">🗣️</div><span class="bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-bold px-3 py-1 rounded-full mb-4 inline-block w-max">فاهم بس مش بعرف أتكلم؟</span><h3 class="text-2xl font-black text-white mb-3">80% من وقتك للتحدث (Speaking)</h3><p class="text-slate-300 text-lg font-medium max-w-md leading-relaxed">البرنامج معمول مخصوص للي عايز يتكلم فعلاً مش بس يذاكر. نركز على الطلاقة وتحسين النطق في بيئة داعمة مكونة من 3 طلاب فقط، لتتكلم بدون أي خوف أو إحراج.</p></div><div class="bento-card bg-slate-800/60 backdrop-blur-md rounded-3xl p-6 border border-slate-700 flex flex-col justify-center items-center text-center"><div class="text-5xl mb-4">🚀</div><h3 class="text-xl font-bold text-white mb-2">استمرارية = تقدم سريع</h3><p class="text-slate-400 text-sm font-medium">3 حصص في الأسبوع (60 دقيقة). وتيرة تضمن لك عدم النسيان وتطور ملحوظ في وقت قياسي وبدون ضغط.</p></div><div class="bento-card bg-slate-800/60 backdrop-blur-md rounded-3xl p-6 border border-slate-700 flex flex-col justify-center items-center text-center"><div class="text-5xl mb-4">🏢</div><h3 class="text-xl font-bold text-white mb-2">مواقف حقيقية</h3><p class="text-slate-400 text-sm font-medium">نتدرب على ما تحتاجه فعلياً في حياتك: مقابلات العمل، السفر، وبيئة الشركات.</p></div><div class="bento-card col-span-1 md:col-span-2 bg-gradient-to-r from-slate-900 to-executive-900 rounded-3xl p-8 border border-executive-500/30 flex flex-col justify-center relative overflow-hidden shadow-md"><h3 class="text-2xl font-black text-white mb-3">منهجية واضحة، لا عشوائية</h3><p class="text-slate-300 text-lg font-medium max-w-md leading-relaxed">كل مستوى يمتلك (Lesson Plans) جاهزة ومحددة. أنت تعرف أين تقف وإلى أين تتجه. نبني الثقة من خلال الوضوح التام في خطة دراستك من مستوى المبتدئ وحتى المتقدم.</p></div></div></section>
+        <section class="py-20 px-4 max-w-4xl mx-auto"><div class="text-center mb-16 reveal"><h2 class="text-3xl font-extrabold text-white">مسار المحادثة (The Conversation Path)</h2><p class="text-slate-400 mt-2 font-medium text-lg">8 مستويات واضحة تأخذك من البدايات وحتى إتقان C1</p></div><div class="relative pl-8 md:pl-0 md:pr-12 space-y-16" id="adults-timeline"><div class="absolute top-0 right-[19px] md:right-0 w-1 h-full bg-slate-700 rounded-full"></div><div class="absolute top-0 right-[19px] md:right-0 w-1 bg-executive-500 rounded-full timeline-line h-0" id="adults-line-progress"></div><div class="relative reveal timeline-item"><div class="absolute -right-[31px] md:-right-[52px] top-6 bg-slate-500 w-6 h-6 rounded-full border-4 border-slate-900 z-10 indicator theme-transition"></div><div class="bg-slate-800/40 backdrop-blur-md p-8 rounded-3xl border border-slate-700 bento-card mr-6 md:mr-0 hover:border-slate-500"><span class="text-slate-400 font-bold text-sm mb-2 block tracking-wider uppercase">Phase 1: Foundational</span><div class="flex items-baseline gap-3 mb-3"><h3 class="text-2xl font-black text-white">Levels 1 & 2</h3><span class="bg-slate-700 text-slate-300 text-xs px-2 py-1 rounded font-bold">A2 Basics</span></div><p class="text-slate-300 font-medium mb-4 text-lg">24 خطة درس مصممة لكسر رهبة البداية، استرجاع الأساسيات، والبدء في التحدث بجمل صحيحة في المواقف اليومية البسيطة.</p></div></div><div class="relative reveal timeline-item"><div class="absolute -right-[31px] md:-right-[52px] top-6 bg-blue-400 w-6 h-6 rounded-full border-4 border-slate-900 z-10 indicator theme-transition"></div><div class="bg-slate-800/60 backdrop-blur-md p-8 rounded-3xl border border-slate-600 bento-card mr-6 md:mr-0 hover:border-blue-400/50"><span class="text-blue-400 font-bold text-sm mb-2 block tracking-wider uppercase">Phase 2: Developing</span><div class="flex items-baseline gap-3 mb-3"><h3 class="text-2xl font-black text-white">Levels 3 & 4</h3><span class="bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs px-2 py-1 rounded font-bold">B1 Proficiency</span></div><p class="text-slate-300 font-medium mb-4 text-lg">24 خطة درس للانتقال من الجمل البسيطة إلى القدرة على إدارة نقاش كامل، التعبير عن الرأي، والمشاركة في الحوارات العملية بثقة.</p></div></div><div class="relative reveal timeline-item"><div class="absolute -right-[31px] md:-right-[52px] top-6 bg-executive-500 w-6 h-6 rounded-full border-4 border-slate-900 z-10 indicator theme-transition shadow-[0_0_15px_rgba(59,130,246,0.6)]"></div><div class="bg-executive-900/40 backdrop-blur-md p-8 rounded-3xl border border-executive-500/40 bento-card mr-6 md:mr-0 hover:border-executive-400"><span class="text-executive-400 font-bold text-sm mb-2 block tracking-wider uppercase">Phase 3: Expanding</span><div class="flex items-baseline gap-3 mb-3"><h3 class="text-2xl font-black text-white">Levels 5 & 6</h3><span class="bg-executive-500/30 text-executive-200 border border-executive-500/50 text-xs px-2 py-1 rounded font-bold">B2 Proficiency</span></div><p class="text-slate-300 font-medium mb-4 text-lg">24 خطة درس للتوسع اللغوي. التحدث بطلاقة في مواضيع معقدة، مقابلات العمل الاحترافية، والقدرة على الإقناع والتفاوض باللغة الإنجليزية.</p></div></div><div class="relative reveal timeline-item"><div class="absolute -right-[31px] md:-right-[52px] top-6 bg-emerald-400 w-6 h-6 rounded-full border-4 border-slate-900 z-10 indicator theme-transition shadow-[0_0_20px_rgba(52,211,153,0.6)]"></div><div class="bg-gradient-to-br from-slate-800 to-slate-900 p-8 rounded-3xl border border-emerald-500/50 bento-card mr-6 md:mr-0 relative overflow-hidden hover:border-emerald-400"><div class="absolute top-0 right-0 w-2 h-full bg-gradient-to-b from-executive-500 to-emerald-400"></div><span class="text-emerald-400 font-bold text-sm mb-2 block tracking-wider uppercase">Phase 4: Mastery</span><div class="flex items-baseline gap-3 mb-3"><h3 class="text-2xl font-black text-white">Levels 7 & 8</h3><span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs px-2 py-1 rounded font-bold">C1 Advanced</span></div><p class="text-slate-300 font-medium mb-4 text-lg">المرحلة النهائية للوصول للطلاقة المتقدمة. تحدث عفوي، استخدام مصطلحات دقيقة (Idioms)، والقدرة التامة على الاندماج في أي بيئة ناطقة بالإنجليزية بدون أي مجهود عقلي للترجمة.</p></div></div></div></section>
+    </main>
+
+    <section id="cta-section" class="py-24 px-4 theme-transition bg-white relative z-10 border-t border-slate-200">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            
+            <h2 class="text-4xl md:text-5xl font-black mb-4 theme-transition text-slate-800" id="cta-title">سجل بياناتك الآن.</h2>
+            <p class="text-xl text-slate-600 mb-10 theme-transition font-medium" id="cta-subtitle">
+                املأ النموذج التالي لضمان تسجيلك، ثم تواصل معنا عبر واتساب لمعرفة العروض المتاحة.
+            </p>
+            
+            <div class="w-full max-w-2xl mx-auto bg-slate-50/50 backdrop-blur-sm rounded-3xl border border-slate-200 shadow-xl overflow-hidden mb-10 theme-transition p-2 md:p-4" id="notion-form-container">
+                
+                <iframe id="tally-iframe" data-tally-src="https://tally.so/embed/obV6ZO?hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="1227" frameborder="0" marginheight="0" marginwidth="0" title="كده بدأنا أول خطوة لحل مشكلتك!" class="theme-transition"></iframe>
+                <script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
+
+            </div>
+
+            <div class="flex flex-col items-center justify-center transition-all duration-500" id="whatsapp-container">
+                <p class="text-sm font-bold text-slate-500 mb-4 theme-transition transition-colors duration-500" id="cta-note">⚠️ يرجى إتمام التسجيل أعلاه لفتح رابط واتساب 👇</p>
+                
+                <a href="https://api.whatsapp.com/send?phone=201016802681&text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%D8%8C%20%D9%82%D9%85%D8%AA%20%D8%A8%D8%AA%D8%B3%D8%AC%D9%8A%D9%84%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%D9%8A%20%D9%88%D8%A3%D8%B1%D9%8A%D8%AF%20%D9%85%D8%B9%D8%B1%D9%81%D8%A9%20%D8%A7%D9%84%D8%B9%D8%B1%D9%88%D8%B6%20%D8%A7%D9%84%D9%85%D8%AA%D8%A7%D8%AD%D8%A9%20%D9%84%D8%A8%D8%B1%D8%A7%D9%85%D8%AC%20English%20Aura" 
+                   target="_blank" rel="noopener noreferrer" 
+                   class="bg-slate-200 text-slate-400 px-8 py-4 rounded-2xl font-bold text-xl transition-all duration-500 flex items-center justify-center gap-3 w-full sm:w-auto pointer-events-none select-none grayscale" 
+                   id="cta-btn-secondary">
+                    <span class="text-2xl" id="wa-icon">🔒</span> <span id="wa-text">احصل على العروض عبر واتساب</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 border-t border-slate-800 text-slate-400 py-8 theme-transition relative z-10" id="global-footer">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="text-sm flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2026 English Aura. جميع الحقوق محفوظة.</p>
+                <div class="space-x-4 space-x-reverse mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors">عن الشركة</a>
+                    <a href="#" class="hover:text-white transition-colors">سياسة الخصوصية</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. The Great Bifurcation (Morphing Theme Engine) ---
+        let currentMode = 'kids';
+
+        function switchView(view) {
+            if (view === currentMode) return;
+            currentMode = view;
+
+            const kidsView = document.getElementById('view-kids');
+            const adultsView = document.getElementById('view-adults');
+            const btnKids = document.getElementById('btn-kids');
+            const btnAdults = document.getElementById('btn-adults');
+            
+            const body = document.getElementById('body-container');
+            const header = document.getElementById('global-header');
+            const banner = document.getElementById('promo-banner');
+            const logoWord1 = document.getElementById('logo-word1');
+            const logoWord2 = document.getElementById('logo-word2');
+            const logoCore = document.getElementById('logo-core');
+            const headerCta = document.getElementById('header-cta');
+            
+            const heroBadge = document.getElementById('hero-badge');
+            const heroTitle = document.getElementById('hero-title');
+            const heroGradient = document.getElementById('hero-gradient');
+            const heroSubtitle = document.getElementById('hero-subtitle');
+            const toggleContainer = document.getElementById('toggle-container');
+
+            const ambient1 = document.getElementById('ambient-1');
+            const ambient2 = document.getElementById('ambient-2');
+
+            const ctaBg = document.getElementById('cta-section');
+            const ctaTitle = document.getElementById('cta-title');
+            const ctaSubtitle = document.getElementById('cta-subtitle');
+            const notionContainer = document.getElementById('notion-form-container');
+            const ctaNote = document.getElementById('cta-note');
+
+            // The Tally Iframe
+            const tallyIframe = document.getElementById('tally-iframe');
+
+            if (view === 'kids') {
+                kidsView.classList.remove('hidden');
+                setTimeout(() => { kidsView.style.opacity = '1'; }, 50);
+                adultsView.classList.add('hidden');
+
+                btnKids.className = "relative z-10 w-40 md:w-48 py-3.5 rounded-full text-sm md:text-base font-bold transition-all duration-300 text-white bg-brand-500 shadow-md";
+                btnAdults.className = "relative z-10 w-40 md:w-48 py-3.5 rounded-full text-sm md:text-base font-bold transition-all duration-300 text-slate-500 hover:text-slate-800";
+                
+                body.className = "font-sans antialiased text-slate-800 bg-slate-50 theme-transition overflow-x-hidden";
+                header.className = "fixed w-full top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 theme-transition";
+                banner.className = "bg-brand-900 text-white text-xs font-bold text-center py-2 tracking-wide theme-transition";
+                
+                logoWord1.className = "text-slate-800 theme-transition";
+                logoWord2.className = "text-brand-500 theme-transition";
+                logoCore.className = "text-slate-800 animate-pulse-core origin-center-custom theme-transition";
+                headerCta.className = "bg-brand-900 hover:bg-slate-800 text-white px-5 py-2 rounded-full text-sm font-bold transition-all transform hover:scale-105 shadow-md theme-transition";
+                
+                heroBadge.className = "bg-slate-200/50 backdrop-blur-sm text-slate-600 font-bold px-4 py-1.5 rounded-full text-sm mb-6 inline-block border border-slate-300 theme-transition";
+                heroTitle.className = "text-4xl md:text-6xl font-black mb-6 leading-tight theme-transition text-slate-900";
+                heroGradient.className = "text-transparent bg-clip-text bg-gradient-to-l from-brand-500 to-brand-900 theme-transition";
+                heroSubtitle.className = "text-lg md:text-xl text-slate-600 mb-12 max-w-3xl mx-auto theme-transition font-medium leading-relaxed";
+                toggleContainer.className = "inline-flex bg-slate-200/80 backdrop-blur-md p-1.5 rounded-full shadow-inner relative theme-transition mb-12 border border-slate-300";
+
+                ambient1.className = "absolute top-[-10%] right-[-5%] w-[40vw] h-[40vw] rounded-full bg-brand-100/40 mix-blend-multiply blur-3xl animate-float-slow theme-transition";
+                ambient2.className = "absolute bottom-[-10%] left-[-5%] w-[50vw] h-[50vw] rounded-full bg-teal-100/40 mix-blend-multiply blur-3xl animate-float-fast theme-transition";
+
+                ctaBg.className = "py-24 px-4 theme-transition bg-white relative z-10 border-t border-slate-200";
+                ctaTitle.className = "text-4xl md:text-5xl font-black mb-4 theme-transition text-slate-800";
+                ctaSubtitle.className = "text-xl text-slate-600 mb-10 theme-transition font-medium";
+                notionContainer.className = "w-full max-w-2xl mx-auto bg-slate-50/50 backdrop-blur-sm rounded-3xl border border-slate-200 shadow-xl overflow-hidden mb-10 theme-transition p-2 md:p-4";
+                
+                if (!document.getElementById('cta-btn-secondary').classList.contains('bg-green-500')) {
+                    ctaNote.className = "text-sm font-bold text-slate-500 mb-4 theme-transition";
+                }
+
+                // Remove filter for Light Mode (Normal colors)
+                if (tallyIframe) tallyIframe.style.filter = "none";
+
+            } else {
+                adultsView.classList.remove('hidden');
+                setTimeout(() => { adultsView.style.opacity = '1'; }, 50);
+                kidsView.classList.add('hidden');
+
+                btnAdults.className = "relative z-10 w-40 md:w-48 py-3.5 rounded-full text-sm md:text-base font-bold transition-all duration-300 text-white bg-executive-500 shadow-md";
+                btnKids.className = "relative z-10 w-40 md:w-48 py-3.5 rounded-full text-sm md:text-base font-bold transition-all duration-300 text-slate-400 hover:text-slate-200";
+                
+                body.className = "font-sans antialiased text-slate-200 bg-executive-900 theme-transition overflow-x-hidden";
+                header.className = "fixed w-full top-0 z-50 bg-executive-900/80 backdrop-blur-md border-b border-slate-800 theme-transition";
+                banner.className = "bg-black text-slate-300 text-xs font-bold text-center py-2 tracking-wide theme-transition";
+                
+                logoWord1.className = "text-white theme-transition";
+                logoWord2.className = "text-executive-500 theme-transition";
+                logoCore.className = "text-white animate-pulse-core origin-center-custom theme-transition";
+                headerCta.className = "bg-executive-500 hover:bg-executive-600 text-white px-5 py-2 rounded-full text-sm font-bold transition-all transform hover:scale-105 shadow-md theme-transition";
+                
+                heroBadge.className = "bg-executive-500/20 backdrop-blur-sm text-executive-300 font-bold px-4 py-1.5 rounded-full text-sm mb-6 inline-block border border-executive-500/30 theme-transition";
+                heroTitle.className = "text-4xl md:text-6xl font-black mb-6 leading-tight theme-transition text-white";
+                heroGradient.className = "text-transparent bg-clip-text bg-gradient-to-l from-executive-500 to-blue-300 theme-transition";
+                heroSubtitle.className = "text-lg md:text-xl text-slate-300 mb-12 max-w-3xl mx-auto theme-transition font-medium leading-relaxed";
+                toggleContainer.className = "inline-flex bg-slate-800/80 backdrop-blur-md p-1.5 rounded-full shadow-inner relative border border-slate-700 theme-transition mb-12";
+
+                ambient1.className = "absolute top-[-10%] right-[-5%] w-[40vw] h-[40vw] rounded-full bg-executive-500/10 mix-blend-screen blur-3xl animate-float-slow theme-transition";
+                ambient2.className = "absolute bottom-[-10%] left-[-5%] w-[50vw] h-[50vw] rounded-full bg-blue-500/10 mix-blend-screen blur-3xl animate-float-fast theme-transition";
+
+                ctaBg.className = "py-24 px-4 theme-transition bg-slate-900 relative z-10 border-t border-slate-800";
+                ctaTitle.className = "text-4xl md:text-5xl font-black mb-4 theme-transition text-white";
+                ctaSubtitle.className = "text-xl text-slate-400 mb-10 theme-transition font-medium";
+                notionContainer.className = "w-full max-w-2xl mx-auto bg-slate-800/50 backdrop-blur-sm rounded-3xl border border-slate-700 shadow-2xl overflow-hidden mb-10 theme-transition p-2 md:p-4";
+                
+                if (!document.getElementById('cta-btn-secondary').classList.contains('bg-green-500')) {
+                    ctaNote.className = "text-sm font-bold text-slate-400 mb-4 theme-transition";
+                }
+
+                // Apply the magic filter for Dark Mode (Inverts black to white, preserves red hue)
+                if (tallyIframe) tallyIframe.style.filter = "invert(1) hue-rotate(180deg) brightness(1.2)";
+            }
+            
+            setTimeout(() => {
+                document.querySelectorAll('.reveal').forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if(rect.top < window.innerHeight) { el.classList.add('active'); }
+                });
+                updateTimelineProgress();
+            }, 100);
+        }
+
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.classList.add('active'); }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach((el) => { observer.observe(el); });
+
+        function updateTimelineProgress() {
+            const activeLineId = currentMode === 'kids' ? 'kids-line-progress' : 'adults-line-progress';
+            const activeContainerId = currentMode === 'kids' ? 'kids-timeline' : 'adults-timeline';
+            
+            const line = document.getElementById(activeLineId);
+            const container = document.getElementById(activeContainerId);
+            
+            if(!line || !container) return;
+
+            const items = container.querySelectorAll('.timeline-item');
+            let maxActiveIndex = -1;
+
+            items.forEach((item, index) => {
+                if(item.classList.contains('active')) { maxActiveIndex = index; }
+            });
+
+            if(maxActiveIndex >= 0) {
+                const activeItem = items[maxActiveIndex];
+                const indicator = activeItem.querySelector('.indicator');
+                
+                const containerTop = container.getBoundingClientRect().top;
+                const indicatorTop = indicator.getBoundingClientRect().top;
+                const distance = indicatorTop - containerTop + 24;
+
+                line.style.height = `${distance}px`;
+            } else {
+                line.style.height = '0px';
+            }
+        }
+
+        window.addEventListener('scroll', () => { updateTimelineProgress(); });
+
+        setTimeout(() => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if(rect.top < window.innerHeight) { el.classList.add('active'); }
+            });
+            updateTimelineProgress();
+        }, 300);
+
+        // --- 4. Form Submission (Tally Listener) & WhatsApp Auto-Unlock Logic ---
+        function unlockWhatsAppBtn() {
+            const waBtn = document.getElementById('cta-btn-secondary');
+            const waNote = document.getElementById('cta-note');
+            const waIcon = document.getElementById('wa-icon');
+            const waText = document.getElementById('wa-text');
+            
+            // Remove Locked Styling
+            waBtn.classList.remove('bg-slate-200', 'text-slate-400', 'pointer-events-none', 'grayscale');
+            
+            // Add Active, Clickable Styling
+            waBtn.classList.add('bg-green-500', 'hover:bg-green-600', 'text-white', 'shadow-xl', 'hover:-translate-y-1');
+            
+            // Update the UI content
+            waIcon.innerText = '💬';
+            waText.innerText = 'تواصل معنا عبر واتساب الآن';
+            waNote.innerText = '✅ تم استلام بياناتك بنجاح! اضغط هنا 👇';
+            waNote.classList.remove('text-slate-500', 'text-slate-400');
+            waNote.classList.add('text-green-600');
+        }
+
+        // Listen for the specific payload sent by Tally upon submission
+        window.addEventListener('message', (e) => {
+            if (e.data && typeof e.data === 'string' && e.data.indexOf('Tally.FormSubmitted') !== -1) {
+                unlockWhatsAppBtn();
+            }
+        });
+
+    </script>
+</body>
+</html>
